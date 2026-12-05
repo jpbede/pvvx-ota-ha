@@ -11,6 +11,7 @@ from homeassistant.components.update import (
     ATTR_IN_PROGRESS,
     ATTR_INSTALLED_VERSION,
     ATTR_LATEST_VERSION,
+    ATTR_VERSION,
     DOMAIN as UPDATE_DOMAIN,
     SERVICE_INSTALL,
 )
@@ -195,6 +196,39 @@ async def test_install(hass: HomeAssistant, index_http, connect) -> None:
     async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=31))
     await hass.async_block_till_done()
     assert entry.runtime_data.coordinator.state.force_poll is True
+
+
+async def test_reflash_same_version(hass: HomeAssistant, index_http, connect) -> None:
+    await _setup(hass, _entry(hass, version=0x59))
+    assert hass.states.get(ENTITY_ID).state == STATE_OFF
+    client = FakeClient(
+        cfg_reply=bytes([0x55, 0x59, 0, 0, 0, 0, 10, 4, 0x8B, 0, 55, 4]),
+        fail_on_end=True,
+    )
+    connect.side_effect = None
+    connect.return_value = client
+    await hass.services.async_call(
+        UPDATE_DOMAIN,
+        SERVICE_INSTALL,
+        {ATTR_ENTITY_ID: ENTITY_ID, ATTR_VERSION: "5.9"},
+        blocking=True,
+    )
+    assert client.ota_writes[-1][0] == ota_end_packet(block_count(IMAGE))
+    assert hass.states.get(ENTITY_ID).attributes[ATTR_INSTALLED_VERSION] == "5.9"
+
+
+async def test_install_other_version_refused(
+    hass: HomeAssistant, index_http, connect
+) -> None:
+    await _setup(hass, _entry(hass))
+    with pytest.raises(HomeAssistantError, match=r"Only version 5\.9"):
+        await hass.services.async_call(
+            UPDATE_DOMAIN,
+            SERVICE_INSTALL,
+            {ATTR_ENTITY_ID: ENTITY_ID, ATTR_VERSION: "5.7"},
+            blocking=True,
+        )
+    connect.assert_not_called()
 
 
 async def test_install_ota_error(hass: HomeAssistant, index_http, connect) -> None:

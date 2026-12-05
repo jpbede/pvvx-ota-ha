@@ -61,6 +61,19 @@ bluetooth_proxy:
   when the battery is below 40 %. Then it streams the 16-byte OTA blocks, with a
   status check every 8 blocks. A transfer takes a few minutes; if it is interrupted,
   the device keeps its old firmware.
+- **Re-flash**: to flash the current firmware again (e.g. when the device is already
+  up to date), call `update.install` with the latest version from Developer tools →
+  Actions:
+
+  ```yaml
+  action: update.install
+  target:
+    entity_id: update.<device>_firmware
+  data:
+    version: "5.9"
+  ```
+
+  Only the latest version from `firmware.json` (or the beta, if enabled) is accepted.
 
 Not supported: the first flash from stock Xiaomi firmware (use the web flasher once),
 images over 128 KB that need Ext.OTA, Zigbee images, and THB2/PHY62x2 devices.

@@ -136,6 +136,9 @@ class PvvxUpdateEntity(
         UpdateEntityFeature.INSTALL
         | UpdateEntityFeature.PROGRESS
         | UpdateEntityFeature.RELEASE_NOTES
+        # Lets update.install take a version, so the current firmware can be
+        # re-flashed. Only the latest version from firmware.json is accepted.
+        | UpdateEntityFeature.SPECIFIC_VERSION
     )
     _attr_release_url = RELEASE_URL
     _attr_title = "pvvx ATC_MiThermometer"
