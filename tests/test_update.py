@@ -8,6 +8,7 @@ import time
 from unittest.mock import AsyncMock, patch
 
 from homeassistant.components.update import (
+    ATTR_DISPLAY_PRECISION,
     ATTR_IN_PROGRESS,
     ATTR_INSTALLED_VERSION,
     ATTR_LATEST_VERSION,
@@ -123,6 +124,8 @@ async def test_update_available(hass: HomeAssistant, index_http, connect) -> Non
     assert state.state == STATE_ON
     assert state.attributes[ATTR_INSTALLED_VERSION] == "5.8"
     assert state.attributes[ATTR_LATEST_VERSION] == "5.9"
+    # Progress is shown with one decimal in the frontend.
+    assert state.attributes[ATTR_DISPLAY_PRECISION] == 1
     connect.assert_not_called()
 
 

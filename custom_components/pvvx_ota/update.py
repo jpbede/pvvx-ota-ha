@@ -132,6 +132,8 @@ class PvvxUpdateEntity(
     _attr_has_entity_name = True
     _attr_translation_key = "firmware"
     _attr_device_class = UpdateDeviceClass.FIRMWARE
+    # The frontend formats update_percentage with this many decimals (default 0).
+    _attr_display_precision = 1
     _attr_supported_features = (
         UpdateEntityFeature.INSTALL
         | UpdateEntityFeature.PROGRESS
