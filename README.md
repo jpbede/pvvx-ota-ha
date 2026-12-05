@@ -86,13 +86,13 @@ uv pip install -p .venv -r requirements_test.txt
 .venv/bin/pytest
 ```
 
-The brand icon lives in `custom_components/pvvx_ota/brand/` (Home Assistant serves it
-locally). Edit `icon.svg`, then regenerate the PNGs:
+The brand icon PNGs live in `custom_components/pvvx_ota/brand/` (Home Assistant serves
+them locally). Their source is `assets/icon.svg`; it is kept outside `brand/` because
+hassfest only allows the PNG brand files there. Edit it, then regenerate the PNGs:
 
 ```bash
-cd custom_components/pvvx_ota/brand
-rsvg-convert -w 256 -h 256 icon.svg -o icon.png
-rsvg-convert -w 512 -h 512 icon.svg -o icon@2x.png
+rsvg-convert -w 256 -h 256 assets/icon.svg -o custom_components/pvvx_ota/brand/icon.png
+rsvg-convert -w 512 -h 512 assets/icon.svg -o custom_components/pvvx_ota/brand/icon@2x.png
 ```
 
 ## License
