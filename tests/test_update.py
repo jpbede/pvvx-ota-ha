@@ -11,12 +11,13 @@ from homeassistant.components.update import (
     ATTR_IN_PROGRESS,
     ATTR_INSTALLED_VERSION,
     ATTR_LATEST_VERSION,
+    ATTR_UPDATE_PERCENTAGE,
     ATTR_VERSION,
     DOMAIN as UPDATE_DOMAIN,
     SERVICE_INSTALL,
 )
 from homeassistant.const import ATTR_ENTITY_ID, STATE_OFF, STATE_ON
-from homeassistant.core import HomeAssistant, State
+from homeassistant.core import Event, HomeAssistant, State, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import (
     area_registry as ar,
@@ -179,10 +180,25 @@ async def test_install(hass: HomeAssistant, index_http, connect) -> None:
     )
     connect.side_effect = None
     connect.return_value = client
+    percentages: list[float] = []
+
+    @callback
+    def _on_state(event: Event) -> None:
+        if (new := event.data["new_state"]) is not None and (
+            pct := new.attributes.get(ATTR_UPDATE_PERCENTAGE)
+        ) is not None:
+            percentages.append(pct)
+
+    unsub = hass.bus.async_listen("state_changed", _on_state)
     await hass.services.async_call(
         UPDATE_DOMAIN, SERVICE_INSTALL, {ATTR_ENTITY_ID: ENTITY_ID}, blocking=True
     )
+    unsub()
     total = block_count(IMAGE)
+    # Progress is reported with one decimal (129 blocks, status every 8).
+    assert percentages[:3] == [0.0, 6.2, 12.4]
+    assert percentages[-1] == 100
+    assert percentages == sorted(percentages)
     assert client.ota_writes[-1][0] == ota_end_packet(total)
     assert len(client.ota_writes) == total + 3
     state = hass.states.get(ENTITY_ID)

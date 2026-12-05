@@ -156,7 +156,7 @@ class PvvxUpdateEntity(
         super().__init__(coordinator)
         self._index = index
         self._beta = beta
-        self._last_percent: int | None = None
+        self._last_percent: float | None = None
         address = coordinator.address
         self._attr_unique_id = f"{address}-firmware"
         # Linked by MAC, so it joins the device BTHome / xiaomi_ble already created.
@@ -261,7 +261,9 @@ class PvvxUpdateEntity(
 
     @callback
     def _progress(self, percent: float) -> None:
-        value = int(percent)
+        # One decimal: a transfer has thousands of blocks, so whole percents
+        # would leave the progress bar standing still for long stretches.
+        value = round(percent, 1)
         if value != self._last_percent:
             self._last_percent = value
             self._attr_update_percentage = value
@@ -295,8 +297,8 @@ class PvvxUpdateEntity(
 
         async with coordinator.lock:
             self._attr_in_progress = True
-            self._attr_update_percentage = 0
-            self._last_percent = 0
+            self._attr_update_percentage = 0.0
+            self._last_percent = 0.0
             self.async_write_ha_state()
             try:
                 await async_flash(
