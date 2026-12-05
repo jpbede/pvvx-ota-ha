@@ -1,0 +1,127 @@
+{
+  "domain": "pvvx_ota",
+  "name": "pvvx Firmware Update",
+  "bluetooth": [
+    {
+      "local_name": "ATC_*",
+      "connectable": true
+    },
+    {
+      "local_name": "MHO_*",
+      "connectable": true
+    },
+    {
+      "local_name": "CGG_*",
+      "connectable": true
+    },
+    {
+      "local_name": "CGD_*",
+      "connectable": true
+    },
+    {
+      "local_name": "BTH_*",
+      "connectable": true
+    },
+    {
+      "local_name": "BTE_*",
+      "connectable": true
+    },
+    {
+      "local_name": "TS0_*",
+      "connectable": true
+    },
+    {
+      "local_name": "TH0_*",
+      "connectable": true
+    },
+    {
+      "local_name": "ZTH_*",
+      "connectable": true
+    },
+    {
+      "local_name": "TNK_*",
+      "connectable": true
+    },
+    {
+      "local_name": "SDM_*",
+      "connectable": true
+    },
+    {
+      "local_name": "DIY_*",
+      "connectable": true
+    },
+    {
+      "local_name": "PLM_*",
+      "connectable": true
+    },
+    {
+      "local_name": "TH3_*",
+      "connectable": true
+    },
+    {
+      "local_name": "ZL2_*",
+      "connectable": true
+    },
+    {
+      "local_name": "TH5_*",
+      "connectable": true
+    },
+    {
+      "local_name": "ZYP_*",
+      "connectable": true
+    },
+    {
+      "local_name": "ZY2_*",
+      "connectable": true
+    },
+    {
+      "local_name": "ZG2_*",
+      "connectable": true
+    },
+    {
+      "local_name": "TH1-*",
+      "connectable": true
+    },
+    {
+      "local_name": "ZBM-*",
+      "connectable": true
+    },
+    {
+      "local_name": "MJ6_*",
+      "connectable": true
+    },
+    {
+      "local_name": "ZG3_*",
+      "connectable": true
+    },
+    {
+      "local_name": "D02_*",
+      "connectable": true
+    },
+    {
+      "local_name": "ZGV_*",
+      "connectable": true
+    },
+    {
+      "local_name": "W21_*",
+      "connectable": true
+    },
+    {
+      "local_name": "MC7_*",
+      "connectable": true
+    }
+  ],
+  "codeowners": [
+    "@jpbede"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "bluetooth_adapters"
+  ],
+  "documentation": "https://github.com/jpbede/pvvx-ota-ha",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/jpbede/pvvx-ota-ha/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

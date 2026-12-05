@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <mask id="gap-outline">
+      <rect width="512" height="512" fill="#fff"/>
+      <circle cx="392" cy="392" r="124" fill="#000"/>
+    </mask>
+    <mask id="gap-inner">
+      <rect width="512" height="512" fill="#fff"/>
+      <circle cx="392" cy="392" r="146" fill="#000"/>
+    </mask>
+  </defs>
+  <!-- Thermometer -->
+  <g mask="url(#gap-outline)" fill="#475569">
+    <rect x="140" y="16" width="120" height="340" rx="60"/>
+    <circle cx="200" cy="388" r="100"/>
+  </g>
+  <g mask="url(#gap-inner)">
+    <rect x="162" y="38" width="76" height="320" rx="38" fill="#E2E8F0"/>
+    <circle cx="200" cy="388" r="78" fill="#E2E8F0"/>
+    <rect x="182" y="150" width="36" height="240" rx="18" fill="#EF4444"/>
+    <circle cx="200" cy="388" r="54" fill="#EF4444"/>
+  </g>
+  <!-- Update badge -->
+  <circle cx="392" cy="392" r="104" fill="#03A9F4"/>
+  <path d="M426.7,350.6 A54,54,0,1,1,341.3,373.5" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
+  <path d="M357.0,330.3 L314.5,368.1 L365.3,386.5 Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+</svg>

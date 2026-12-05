@@ -1,0 +1,51 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Wähle das Thermometer mit der pvvx Custom-Firmware. Home Assistant verbindet sich einmal damit, um Firmware-Version und Hardware auszulesen.",
+        "data": {
+          "address": "Gerät"
+        }
+      },
+      "bluetooth_confirm": {
+        "description": "Firmware-Updates für {name} einrichten? Home Assistant verbindet sich einmal damit, um Firmware-Version und Hardware auszulesen."
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung fehlgeschlagen. Stelle sicher, dass das Gerät in Reichweite eines Bluetooth-Adapters oder eines ESPHome-Bluetooth-Proxys mit aktiven Verbindungen ist, und versuche es erneut.",
+      "not_supported": "Auf diesem Gerät läuft nicht die pvvx Custom-Firmware."
+    },
+    "abort": {
+      "already_configured": "Gerät ist bereits eingerichtet",
+      "no_devices_found": "Keine verbindbaren Bluetooth-Geräte gefunden",
+      "not_supported": "Auf diesem Gerät läuft nicht die pvvx Custom-Firmware."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "Installierte Firmware beim letzten Auslesen: {version}.",
+        "data": {
+          "beta": "Beta-Firmware anbieten"
+        },
+        "data_description": {
+          "beta": "Beta-Builds aus firmware.json verwenden, sofern es sie für diese Hardware gibt."
+        }
+      }
+    }
+  },
+  "entity": {
+    "update": {
+      "firmware": {
+        "name": "Firmware"
+      },
+      "release_notes_messages": {
+        "battery_level": "Stelle sicher, dass der Akku über {min_battery} % geladen ist. Darunter startet Home Assistant das Update nicht, und ein schwacher Akku kann die Übertragung abbrechen.",
+        "stay_in_range": "Die Firmware wird per Bluetooth über einen lokalen Adapter oder einen ESPHome-Bluetooth-Proxy mit aktiven Verbindungen übertragen und das dauert einige Minuten. Halte das Gerät in Reichweite. Wird die Übertragung unterbrochen, behält das Gerät seine bisherige Firmware.",
+        "check_settings": "Prüfe nach dem Update die Einstellungen des Geräts. Manche Firmware-Versionen ändern sie oder setzen sie zurück.",
+        "beta_firmware": "Dies ist eine Beta-Firmware aus dem pvvx-Beta-Kanal. Deaktiviere den Beta-Kanal in den Optionen der Integration, um nur Release-Builds zu erhalten."
+      }
+    }
+  }
+}

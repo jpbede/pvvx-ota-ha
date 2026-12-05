@@ -1,0 +1,51 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Pick the thermometer running pvvx custom firmware. Home Assistant connects to it once to read its firmware version and hardware.",
+        "data": {
+          "address": "Device"
+        }
+      },
+      "bluetooth_confirm": {
+        "description": "Set up firmware updates for {name}? Home Assistant connects to it once to read its firmware version and hardware."
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect. Make sure the device is in range of a Bluetooth adapter or an ESPHome Bluetooth proxy with active connections enabled, then try again.",
+      "not_supported": "This device does not run the pvvx custom firmware."
+    },
+    "abort": {
+      "already_configured": "Device is already configured",
+      "no_devices_found": "No connectable Bluetooth devices found",
+      "not_supported": "This device does not run the pvvx custom firmware."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "Installed firmware when last read: {version}.",
+        "data": {
+          "beta": "Offer beta firmware"
+        },
+        "data_description": {
+          "beta": "Use beta builds from firmware.json when they exist for this hardware."
+        }
+      }
+    }
+  },
+  "entity": {
+    "update": {
+      "firmware": {
+        "name": "Firmware"
+      },
+      "release_notes_messages": {
+        "battery_level": "Make sure the battery is above {min_battery} %. Home Assistant refuses to start the update below that level, and a weak battery can stop the transfer.",
+        "stay_in_range": "The firmware is sent over Bluetooth through a local adapter or an ESPHome Bluetooth proxy with active connections, and takes a few minutes. Keep the device in range. If the transfer is interrupted, the device keeps its previous firmware.",
+        "check_settings": "Check the device's settings after the update. Some firmware versions change or reset them.",
+        "beta_firmware": "This is a beta firmware from the pvvx beta channel. Turn off the beta channel in the integration options to get release builds only."
+      }
+    }
+  }
+}
