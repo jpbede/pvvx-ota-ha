@@ -14,10 +14,15 @@ and `utils/ble_ota.py`, and works with a local Bluetooth adapter or
 
 [![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jpbede&repository=pvvx-ota-ha&category=integration)
 
-In HACS, add `https://github.com/jpbede/pvvx-ota-ha` as a custom repository of type
-*Integration*, install **pvvx Firmware Update** and restart Home Assistant. Without
-HACS, copy `custom_components/pvvx_ota` into your `config/custom_components` folder
-and restart.
+1. Open the Home Assistant Marketplace (or HACS) and search for **pvvx Firmware Update**.
+2. Select it and choose **Download**.
+3. Restart Home Assistant.
+
+If the integration does not show up in the search yet, add
+`https://github.com/jpbede/pvvx-ota-ha` as a custom repository of type *Integration*
+in HACS and install it from there. Without HACS, copy `custom_components/pvvx_ota`
+into your `config/custom_components` folder and restart.
+
 It needs Home Assistant 2026.12 or newer (it uses the release notes messages of the update dialog).
 
 ## Setup
